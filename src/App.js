@@ -1,24 +1,21 @@
-import logo from './logo.svg';
+import NavBar from "./components/navbar/NavBar";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import './App.css';
+import BaseWeekCalendar from './components/calendar/BaseWeekCalendar';
 
 function App() {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <div className="app-container">
+        <NavBar /> 
+        <main className="app-content">
+          <Routes>
+            <Route path="/base-calendar" element={<BaseWeekCalendar />} />
+            {/* ... Alle andre routes */}
+          </Routes>
+        </main>
+      </div>
+    </Router>
   );
 }
 
